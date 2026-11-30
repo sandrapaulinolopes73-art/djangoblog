@@ -4,16 +4,16 @@ from django.urls import path
 from . import views
 
 urlpatterns = [
-    # Rota para página inicial
     path('', views.home, name='home'),
-
-    # Rota para a página de contatos
     path('contacts/', views.contacts, name='contacts'),
-
-    # Página do post completo
     path('post/<int:id>/', views.post_detail, name='post_detail'),
-
-    # Login do usuário
     path('login/', views.login_view, name='login'),
+    path('register/', views.register, name='register'),
     path('profile/', views.profile, name='profile'),
+    path('profile/edit/', views.edit_profile, name='edit_profile'),
+    path(
+        'profile/password/',
+        views.PasswordChangeView.as_view(),
+        name='password_change'
+    ),
 ]
