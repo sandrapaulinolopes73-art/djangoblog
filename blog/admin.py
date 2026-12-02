@@ -61,24 +61,17 @@ class PostAdmin(admin.ModelAdmin):
         # return Post.all_objects.all() # apagados aparecem para o admin
         return Post.objects.all()       # apagados não aparecem para o admin
 
-    @admin.register(Contact)
-    class ContactAdmin(admin.ModelAdmin):
+@admin.register(Contact)
 
-      list_display = ('subject', 'name', 'email',
-                    'status', 'created_at', 'is_deleted')
+class ContactAdmin(admin.ModelAdmin):
 
-      list_filter = ('status', 'is_deleted', 'created_at')
-
-      search_fields = ('name', 'email', 'subject', 'message')
-
-      readonly_fields = ('created_at',)
-
-      list_editable = ('status',)
-
-      date_hierarchy = 'created_at'
-
+    list_display = ('subject', 'name', 'email', 'status', 'created_at', 'is_deleted')
+    list_filter = ('status', 'is_deleted', 'created_at')
+    search_fields = ('name', 'email', 'subject', 'message')
+    readonly_fields = ('created_at',)
+    list_editable = ('status',)
+    date_hierarchy = 'created_at'
+    
     def get_queryset(self, request):
-
         # return Contact.all_objects.all()    # Apagados aparecem no Admin
-
-        return Contact.objects.all()          # Apagados NÃO aparecem no Admi
+        return Contact.objects.all()          # Apagados NÃO aparecem no Admin

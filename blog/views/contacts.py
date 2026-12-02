@@ -3,34 +3,21 @@
 
 
 from django.conf import settings
-
 from django.contrib import messages
-
 from django.core.mail import send_mail
-
 from django.shortcuts import redirect, render
-
 from ..forms import ContactForm
 
 
-
-
-
 def contacts(request):
-
     if request.method == 'POST':
-
         form = ContactForm(request.POST)
-
         if form.is_valid():
 
             contact = form.save()  # salva no banco
 
-
-
             try:
-
-                send_mail(
+             send_mail(
 
                     subject=f'[Contato do Blog] {contact.subject}',
 
