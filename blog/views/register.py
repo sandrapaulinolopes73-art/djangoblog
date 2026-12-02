@@ -48,12 +48,18 @@ def register(request):
 
 
 
-    return render(
+        return render(
 
         request,
 
         'register.html',
 
-        {'form': form}
+        {
+
+            'form': form,
+
+            'page_title': "Criar conta"                                     
+
+        }
 
     )
