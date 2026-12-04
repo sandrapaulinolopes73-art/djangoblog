@@ -10,14 +10,10 @@
     <link rel="stylesheet" href="{% static 'css/style.css' %}">
     <link rel="shortcut icon" href="{% static 'img/favicon.png' %}">
     {% if page_title %}
-
-<title>{{ site_name }} - {{ page_title }}</title>
-
-{% else %}
-
-<title>{{ site_name }}</title>
-
-{% endif %}
+    <title>{{ site_name }} - {{ page_title }}</title>
+    {% else %}
+    <title>{{ site_name }}</title>
+    {% endif %}
 </head>
 
 <body data-show-login="{% if request.GET.next %}true{% else %}false{% endif %}"
@@ -31,17 +27,16 @@
             <div class="collapse navbar-collapse" id="mynavbar">
                 <ul class="navbar-nav me-auto">
                     <li class="nav-item"><a class="nav-link" href="{% url 'home' %}">Início</a></li>
-                    <li class="nav-item"><a class="nav-link" href="#content">Conteúdo</a></li>
+                    <li class="nav-item"><a class="nav-link" href="{% url 'contacts' %}">Faça Contato</a></li>
                     <li class="nav-item dropdown">
                         <a class="nav-link dropdown-toggle" href="#" role="button" data-bs-toggle="dropdown">Sobre</a>
                         <ul class="dropdown-menu">
-                            <li><a class="dropdown-item" href="#about_site">Sobre o site</a></li>
-                            <li><a class="dropdown-item" href="#about_author">Sobre o autor</a></li>
-                            <li><a class="dropdown-item" href="#policies">Políticas de privacidade</a></li>
+                            <li><a class="dropdown-item" href="{% url 'about_site' %}">Sobre o site</a></li>
+                            <li><a class="dropdown-item" href="{% url 'about_owner' %}">Sobre o autor</a></li>
                             <li>
                                 <hr class="dropdown-divider">
                             </li>
-                            <li><a class="dropdown-item" href="{% url 'contacts' %}">Faça contato</a></li>
+                            <li><a class="dropdown-item" href="{% url 'privacy' %}">Políticas de privacidade</a></li>
                         </ul>
                     </li>
                 </ul>
@@ -75,23 +70,18 @@
             </div>
         </div>
     </nav>
-   <header class="container rounded text-dark mx-auto p-0">
 
-    <div class="p-3">
-
-        <h1 class="d-flex align-items-center gap-3 justify-content-center"><i class="bi bi-bootstrap"></i>
-
-            {% if page_title %}                                                                            
-            <span>{{ page_title }}</span>                                                                  
-
-            {% else %}                                                                                 
-            <span>{{ site_name }}</span>                                                                   
-            {% endif %}                                                                                    
-        </h1>
-
-    </div>
-
-</header>
+    <header class="container rounded text-dark mx-auto p-0">
+        <div class="p-3">
+            <h1 class="d-flex align-items-center gap-3 justify-content-center"><i class="bi bi-bootstrap"></i>
+                {% if page_title %}
+                <span>{{ page_title }}</span>
+                {% else %}
+                <span>{{ site_name }}</span>
+                {% endif %}
+            </h1>
+        </div>
+    </header>
 
     <main class="container d-flex flex-column flex-md-row p-0 flex-grow-1 gap-3">
         <div class="main-article-section bg-light p-3 flex-fill flex-grow-1">
@@ -141,10 +131,10 @@
             <div class="p-2 mt-2">
                 <h5>Acesso rápido</h5>
                 <nav class="d-flex flex-column lh-lg">
-                    <a href="#about_site"><i class="bi bi-patch-question-fill"></i> <span>O que somos</span></a>
-                    <a href="#about_author"><i class="bi bi-person-badge-fill"></i> <span>Quem somos</span></a>
+                    <a href="{% url 'about_site' %}"><i class="bi bi-patch-question-fill"></i> <span>O que somos</span></a>
+                    <a href="{% url 'about_owner' %}"><i class="bi bi-person-badge-fill"></i> <span>Quem somos</span></a>
                     <a href="{% url 'contacts' %}"><i class="bi bi-chat-dots-fill"></i> <span>Faça Contato</span></a>
-                    <a href="#policies"><i class="bi bi-person-lock"></i> <span>Sua privacidade</span></a>
+                    <a href="{% url 'privacy' %}"><i class="bi bi-person-lock"></i> <span>Sua privacidade</span></a>
                 </nav>
             </div>
         </div>

@@ -3,6 +3,7 @@
 from pathlib import Path
 import os
 from dotenv import load_dotenv
+
 load_dotenv()
 
 # Build paths inside the project like this: BASE_DIR / 'subdir'.
@@ -11,7 +12,8 @@ BASE_DIR = Path(__file__).resolve().parent.parent
 # Quick-start development settings - unsuitable for production
 
 # SECURITY WARNING: keep the secret key used in production secret!
-SECRET_KEY = 'django-insecure-xklr7@edcpm#^2n813i0!*)*47)4(%=&7e#2_do32lof(iol0c'
+SECRET_KEY = os.getenv('SECRET_KEY', '')
+
 
 # SECURITY WARNING: don't run with debug turned on in production!
 DEBUG = True
@@ -78,27 +80,19 @@ DATABASES = {
 # https://docs.djangoproject.com/en/6.1/ref/settings/#auth-password-validators
 
 AUTH_PASSWORD_VALIDATORS = [
-    {
-        'NAME': 'django.contrib.auth.password_validation.UserAttributeSimilarityValidator',
-    },
-    {
-        'NAME': 'django.contrib.auth.password_validation.MinimumLengthValidator',
-    },
-    {
-        'NAME': 'django.contrib.auth.password_validation.CommonPasswordValidator',
-    },
-    {
-        'NAME': 'django.contrib.auth.password_validation.NumericPasswordValidator',
-    },
+    {'NAME': 'django.contrib.auth.password_validation.UserAttributeSimilarityValidator', },
+    {'NAME': 'django.contrib.auth.password_validation.MinimumLengthValidator', },
+    {'NAME': 'django.contrib.auth.password_validation.CommonPasswordValidator', },
+    {'NAME': 'django.contrib.auth.password_validation.NumericPasswordValidator', },
 ]
- 
+
 
 # Internationalization
 # https://docs.djangoproject.com/en/6.1/topics/i18n/
 
 LANGUAGE_CODE = 'pt-br'
 
-TIME_ZONE = 'America/Sao_Paulo'
+TIME_ZONE = 'UTC'
 
 USE_I18N = True
 
@@ -143,7 +137,6 @@ else:
 DEFAULT_FROM_EMAIL = f"Blog <{os.getenv('EMAIL_HOST_USER')}>"
 
 # Destinatário das mensagens do formulário de contato (configuração do próprio projeto)
-
 CONTACT_EMAIL = os.getenv('CONTACT_EMAIL', os.getenv('EMAIL_HOST_USER'))
 
 # Usa o model personalizado para o usuário
@@ -154,3 +147,9 @@ LOGIN_URL = 'home'
 
 # Id do site (Blog) para personalizar o nome nos e-mails
 SITE_ID = 1
+
+# Proprietário, listado na mensagem de copyright no rodapé
+OWNERNAME = 'Sandra Lopes'
+
+# Intervalo mínimo entre duas contagens de visualização do mesmo post em minutos
+VIEW_INTERVAL = 30
