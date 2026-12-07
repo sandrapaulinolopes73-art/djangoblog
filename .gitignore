@@ -191,3 +191,7 @@ models_backup.py
 # Arquivos locais e uploads
 media/
 db_backup.sqlite3
+models_backup.py
+# Arquivos locais e uploads
+media/
+db_backup.sqlite3
