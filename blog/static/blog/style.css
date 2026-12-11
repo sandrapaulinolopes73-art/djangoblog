@@ -1,0 +1,343 @@
+
+/* =====================================
+   CONFIGURAÇÕES GERAIS
+===================================== */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background-color: #f5f5f5;
+    color: #333333;
+}
+
+/* =====================================
+   CABEÇALHO
+===================================== */
+
+header {
+    background-color: #252525;
+    color: white;
+    padding: 25px 40px;
+}
+
+header h1 {
+    font-size: 28px;
+}
+
+/* =====================================
+   MENU DE NAVEGAÇÃO
+===================================== */
+
+nav {
+    margin-top: 15px;
+}
+
+nav a {
+    color: white;
+    text-decoration: none;
+    margin-right: 20px;
+    font-size: 16px;
+    transition: color 0.3s;
+}
+
+nav a:hover {
+    color: #d9a7b0;
+}
+
+/* =====================================
+   CONTEÚDO PRINCIPAL
+===================================== */
+
+.container {
+    max-width: 1100px;
+    margin: 40px auto;
+    padding: 30px;
+    background-color: white;
+    border-radius: 10px;
+}
+
+.container h2 {
+    color: #704b59;
+    margin-bottom: 15px;
+}
+
+.container p {
+    line-height: 1.7;
+    font-size: 16px;
+}
+
+/* =====================================
+   ÁREA DOS ARTIGOS
+===================================== */
+
+.artigos {
+    margin-top: 45px;
+}
+
+.artigos h2 {
+    margin-bottom: 30px;
+    color: #704b59;
+    border-bottom: 2px solid #e8cbd4;
+    padding-bottom: 15px;
+}
+
+/* =====================================
+   CARTÕES DOS ARTIGOS
+===================================== */
+
+.card-artigo {
+    background-color: #fff8fa;
+    padding: 28px;
+    margin-bottom: 30px;
+    border-radius: 16px;
+    border: 1px solid #f0d5dd;
+    box-shadow: 0 5px 18px rgba(180, 120, 140, 0.10);
+    transition: transform 0.3s, box-shadow 0.3s;
+}
+
+.card-artigo:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 9px 24px rgba(180, 120, 140, 0.18);
+}
+
+/* IMAGEM DOS ARTIGOS */
+
+.card-artigo img {
+    width: 100%;
+    max-height: 350px;
+    object-fit: cover;
+    border-radius: 12px;
+    margin-bottom: 22px;
+}
+
+/* TÍTULO DOS ARTIGOS */
+
+.card-artigo h3 {
+    font-size: 25px;
+    color: #704b59;
+    margin-bottom: 15px;
+}
+
+/* TEXTO DOS ARTIGOS */
+
+.card-artigo p {
+    margin-bottom: 16px;
+    line-height: 1.8;
+    color: #555555;
+}
+
+/* AUTOR E DATA */
+
+.card-artigo small {
+    color: #987987;
+    font-size: 13px;
+}
+
+/* LINKS DOS ARTIGOS */
+
+.card-artigo h3 a {
+    color: #704b59;
+    text-decoration: none;
+    transition: color 0.3s;
+}
+
+.card-artigo h3 a:hover {
+    color: #b76e87;
+}
+
+/* =====================================
+   PÁGINA INDIVIDUAL DO ARTIGO
+===================================== */
+
+.artigo-completo h2 {
+    font-size: 32px;
+    margin-bottom: 15px;
+}
+
+.artigo-completo h3 {
+    color: #888888;
+    font-weight: normal;
+    margin-bottom: 20px;
+}
+
+.conteudo-artigo {
+    line-height: 1.9;
+    font-size: 17px;
+    margin-top: 25px;
+}
+
+/* =====================================
+   FORMULÁRIO DE CONTATO
+===================================== */
+
+.container form {
+    max-width: 650px;
+    margin: 30px auto;
+    padding: 35px;
+    background-color: #fff8fa;
+    border: 1px solid #f0d5dd;
+    border-radius: 16px;
+    box-shadow: 0 5px 20px rgba(180, 120, 140, 0.12);
+}
+
+form p {
+    margin-bottom: 22px;
+}
+
+form label {
+    display: inline-block;
+    font-weight: bold;
+    margin-bottom: 9px;
+    color: #704b59;
+}
+
+form input,
+form textarea {
+    width: 100%;
+    padding: 14px;
+    border: 1px solid #e8cbd4;
+    border-radius: 9px;
+    background-color: #ffffff;
+    font-family: Arial, sans-serif;
+    font-size: 15px;
+    outline: none;
+    transition: 0.3s;
+}
+
+form input:focus,
+form textarea:focus {
+    border-color: #c77f98;
+    box-shadow: 0 0 7px rgba(199, 127, 152, 0.25);
+}
+
+form textarea {
+    resize: vertical;
+}
+
+/* BOTÃO DO FORMULÁRIO */
+
+form button {
+    width: 100%;
+    background-color: #b76e87;
+    color: white;
+    border: none;
+    padding: 15px;
+    border-radius: 9px;
+    font-size: 16px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+form button:hover {
+    background-color: #8f5068;
+}
+
+/* =====================================
+   RODAPÉ
+===================================== */
+
+footer {
+    background-color: #252525;
+    color: white;
+    text-align: center;
+    padding: 20px;
+    margin-top: 50px;
+}
+
+/* =====================================
+   RESPONSIVIDADE PARA CELULARES
+===================================== */
+
+@media (max-width: 600px) {
+
+    header {
+        padding: 20px;
+    }
+
+    header h1 {
+        font-size: 24px;
+    }
+
+    nav a {
+        display: inline-block;
+        margin-right: 12px;
+        margin-bottom: 10px;
+        font-size: 14px;
+    }
+
+    .container {
+        margin: 20px 10px;
+        padding: 20px;
+    }
+
+    .card-artigo {
+        padding: 18px;
+    }
+
+    .card-artigo h3 {
+        font-size: 21px;
+    }
+
+    .artigo-completo h2 {
+        font-size: 25px;
+    }
+
+    .container form {
+        padding: 20px;
+        margin: 20px auto;
+    }
+
+    form button {
+        width: 100%;
+    }
+
+    footer {
+        padding: 18px;
+    }
+}
+.categoria-artigo {
+    display: inline-block;
+    background-color: #f8dce5;
+    color: #a04465;
+    padding: 6px 14px;
+    border-radius: 20px;
+    font-size: 13px;
+    font-weight: bold;
+    margin-bottom: 12px;
+}
+/* MENU DE CATEGORIAS */
+
+.menu-categorias {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin: 25px 0;
+}
+
+.menu-categorias a {
+    display: inline-block;
+    padding: 9px 18px;
+    background-color: #f8dce5;
+    color: #a04465;
+    text-decoration: none;
+    border-radius: 20px;
+    font-size: 14px;
+    font-weight: bold;
+    transition: 0.3s;
+}
+
+.menu-categorias a:hover {
+    background-color: #e9b7c8;
+    color: #ffffff;
+}
+
+.menu-categorias a.categoria-ativa {
+    background-color: #a04465;
+    color: #ffffff;
+}

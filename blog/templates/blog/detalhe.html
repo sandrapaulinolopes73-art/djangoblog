@@ -1,0 +1,71 @@
+
+{% load static %}
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>{{ artigo.titulo }} | Meu Blog</title>
+
+    <link rel="stylesheet" href="{% static 'blog/style.css' %}">
+</head>
+<body>
+
+    <header>
+        <h1>Meu Blog</h1>
+
+        <nav>
+            <a href="/">Início</a>
+            <a href="/sobre/">Sobre</a>
+            <a href="/contato/">Contato</a>
+        </nav>
+    </header>
+
+    <main class="container">
+
+        <article class="artigo-completo">
+
+            <p class="categoria-artigo">
+                {{ artigo.get_categoria_display }}
+            </p>
+
+            <h2>{{ artigo.titulo }}</h2>
+
+            {% if artigo.subtitulo %}
+                <h3>{{ artigo.subtitulo }}</h3>
+            {% endif %}
+
+            {% if artigo.imagem %}
+                <img
+                    src="{{ artigo.imagem.url }}"
+                    alt="{{ artigo.titulo }}"
+                    style="width: 100%; border-radius: 10px; margin: 20px 0;"
+                >
+            {% endif %}
+
+            <p>
+                <small>
+                    Por {{ artigo.autor }} |
+                    {{ artigo.data_criacao|date:"d/m/Y" }}
+                </small>
+            </p>
+
+            <div class="conteudo-artigo">
+                {{ artigo.conteudo|linebreaks }}
+            </div>
+
+            <p style="margin-top: 30px;">
+                <a href="/">← Voltar para a página inicial</a>
+            </p>
+
+        </article>
+
+    </main>
+
+    <footer>
+        <p>© 2026 - Meu Blog. Todos os direitos reservados.</p>
+    </footer>
+
+</body>
+</html>

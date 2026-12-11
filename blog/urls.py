@@ -1,7 +1,12 @@
 from django.urls import path
-from . import views
-#Rota para anotação de views, que é a função home, que retorna uma resposta HTTP com o texto "Olá, Django!".
+from .views.home import home
+from .views.detalhe import detalhe
+from .views.sobre import sobre
+from .views.contato import contato
 
 urlpatterns = [
-    path('', views.home, name='home'),
+    path("", home, name="home"),
+    path("artigo/<int:id>/", detalhe, name="detalhe"),
+    path("sobre/", sobre, name="sobre"),
+    path("contato/", contato, name="contato"),
 ]

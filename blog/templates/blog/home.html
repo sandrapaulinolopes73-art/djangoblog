@@ -1,0 +1,207 @@
+
+{% load static %}
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>SS Tranças Studio | Beleza & Ancestralidade</title>
+
+    <meta name="description"
+          content="Descubra tendências, inspirações e cuidados com tranças no SS Tranças Studio.">
+
+    <link rel="stylesheet" href="{% static 'blog/studio.css' %}">
+</head>
+
+<body>
+
+<header class="topo">
+    <div class="topo-conteudo">
+        <a href="/" class="marca">
+            <span class="marca-simbolo">SS</span>
+            <span>
+                <strong>SS TRANÇAS STUDIO</strong>
+                <small>BELEZA & ANCESTRALIDADE</small>
+            </span>
+        </a>
+
+        <nav class="navegacao">
+            <a href="/">Início</a>
+            <a href="/sobre/">Sobre nós</a>
+            <a href="/contato/">Contato</a>
+            <a href="https://sandrapaulinolopes73-art.github.io/sstrancasstudio/"
+               class="botao-agendar" target="_blank" rel="noopener">
+                Agendar horário
+            </a>
+        </nav>
+    </div>
+</header>
+
+<section class="hero">
+    <div class="hero-conteudo">
+        <span class="etiqueta">NOSSO UNIVERSO</span>
+
+        <h1>
+            Sua beleza.<br>
+            Sua história.<br>
+            <em>Sua ancestralidade.</em>
+        </h1>
+
+        <p>
+            Um espaço de inspiração, cultura e conhecimento
+            dedicado ao universo das tranças.
+        </p>
+
+        <a href="#artigos" class="botao-dourado">
+            Descobrir o blog
+        </a>
+    </div>
+</section>
+
+<main class="conteudo">
+
+    <section class="introducao">
+        <span class="linha-dourada"></span>
+        <p>BELEZA QUE CONTA HISTÓRIAS</p>
+
+        <h2>
+            Muito mais que tranças.<br>
+            Uma expressão de identidade.
+        </h2>
+
+        <p class="texto-intro">
+            Conheça estilos, descubra tendências e aprenda a cuidar
+            das suas tranças com carinho e informação.
+        </p>
+    </section>
+
+    <section id="artigos" class="secao-artigos">
+
+        <div class="titulo-secao">
+            <div>
+                <span class="etiqueta">CONTEÚDO EXCLUSIVO</span>
+                <h2>Inspiração & Conhecimento</h2>
+            </div>
+        </div>
+
+        <div class="menu-categorias">
+
+            <a href="/"
+               class="{% if not categoria_selecionada %}categoria-ativa{% endif %}">
+                Todas
+            </a>
+
+            {% for codigo, nome in categorias %}
+                <a href="/?categoria={{ codigo }}"
+                   class="{% if categoria_selecionada == codigo %}categoria-ativa{% endif %}">
+                    {{ nome }}
+                </a>
+            {% endfor %}
+
+        </div>
+
+        <div class="grade-artigos">
+
+            {% for artigo in artigos %}
+
+                <article class="card-artigo">
+
+                    <a href="{% url 'detalhe' artigo.id %}"
+                       class="imagem-artigo">
+
+                        {% if artigo.imagem %}
+                            <img src="{{ artigo.imagem.url }}"
+                                 alt="{{ artigo.titulo }}">
+                        {% else %}
+                            <div class="imagem-placeholder">
+                                <span>SS</span>
+                                <small>SS TRANÇAS STUDIO</small>
+                            </div>
+                        {% endif %}
+
+                    </a>
+
+                    <div class="artigo-info">
+
+                        <span class="categoria-artigo">
+                            {{ artigo.get_categoria_display }}
+                        </span>
+
+                        <h3>
+                            <a href="{% url 'detalhe' artigo.id %}">
+                                {{ artigo.titulo }}
+                            </a>
+                        </h3>
+
+                        {% if artigo.subtitulo %}
+                            <p class="subtitulo-artigo">
+                                {{ artigo.subtitulo }}
+                            </p>
+                        {% endif %}
+
+                        <p class="resumo-artigo">
+                            {{ artigo.conteudo|truncatewords:25 }}
+                        </p>
+
+                        <div class="rodape-artigo">
+                            <small>{{ artigo.data_criacao|date:"d/m/Y" }}</small>
+
+                            <a href="{% url 'detalhe' artigo.id %}">
+                                Ler artigo →
+                            </a>
+                        </div>
+
+                    </div>
+
+                </article>
+
+            {% empty %}
+
+                <div class="sem-artigos">
+                    <h3>Estamos preparando novidades!</h3>
+                    <p>Em breve teremos novos conteúdos para você.</p>
+                </div>
+
+            {% endfor %}
+
+        </div>
+
+    </section>
+
+    <section class="chamada-agendamento">
+        <span class="etiqueta">SS TRANÇAS STUDIO</span>
+
+        <h2>Seu próximo visual começa aqui.</h2>
+
+        <p>
+            Escolha seu estilo e venha viver uma experiência
+            de beleza, cuidado e ancestralidade.
+        </p>
+
+        <a href="https://sandrapaulinolopes73-art.github.io/sstrancasstudio/"
+           target="_blank" rel="noopener"
+           class="botao-dourado">
+            Quero agendar meu horário
+        </a>
+    </section>
+
+</main>
+
+<footer class="rodape">
+    <h2>SS TRANÇAS STUDIO</h2>
+    <p>Beleza & Ancestralidade</p>
+
+    <div class="links-rodape">
+        <a href="/">Início</a>
+        <a href="/sobre/">Sobre</a>
+        <a href="/contato/">Contato</a>
+        <a href="https://www.instagram.com/sstrancasstudio/"
+           target="_blank" rel="noopener">Instagram</a>
+    </div>
+
+    <small>© 2026 SS Tranças Studio. Todos os direitos reservados.</small>
+</footer>
+
+</body>
+</html>
