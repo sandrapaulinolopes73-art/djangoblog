@@ -26,41 +26,30 @@
                     class="navbar-toggler-icon"></span></button>
             <div class="collapse navbar-collapse" id="mynavbar">
                 <ul class="navbar-nav me-auto">
-
                     <li class="nav-item"><a class="nav-link" href="{% url 'home' %}">Início</a></li>
-
-                    <li class="nav-item"><a class="nav-link" href="{% url 'contacts' %}">Faça contato</a></li>
-
+                    <li class="nav-item"><a class="nav-link" href="{% url 'contacts' %}">Faça Contato</a></li>
                     <li class="nav-item dropdown">
-
                         <a class="nav-link dropdown-toggle" href="#" role="button" data-bs-toggle="dropdown">Sobre</a>
-
                         <ul class="dropdown-menu">
-
-                            <li><a class="dropdown-item" href="#about_site">Sobre o site</a></li>
-
-                            <li><a class="dropdown-item" href="#about_author">Sobre o autor</a></li>
-
-                            <li><hr class="dropdown-divider"></li>
-
-                            <li><a class="dropdown-item" href="#policies">Políticas de privacidade</a></li>
-
+                            <li><a class="dropdown-item" href="{% url 'about_site' %}">Sobre o site</a></li>
+                            <li><a class="dropdown-item" href="{% url 'about_owner' %}">Sobre o autor</a></li>
+                            <li>
+                                <hr class="dropdown-divider">
+                            </li>
+                            <li><a class="dropdown-item" href="{% url 'privacy' %}">Políticas de privacidade</a></li>
                         </ul>
-
                     </li>
-
-                    {% if user.is_staff %}                                                                                             
-
-                    <li class="nav-item"><a class="nav-link" href="{% url 'admin:index' %}" target="_blank">Admin</a></li>             
-
-                    {% endif %}                                                                                                        
-
+                    {% if user.is_staff %}
+                    <li class="nav-item"><a class="nav-link" href="{% url 'admin:index' %}" target="_blank">Admin</a>
+                    </li>
+                    {% endif %}
                 </ul>
                 <div class="login-out py-2 mt-2 mt-md-0 me-md-3">
 
                     {% if request.user.is_authenticated %}
 
-                    <a href="{% url 'profile' %}" class="d-flex align-items-center">
+                    <a href="{% url 'profile' %}" class="d-flex align-items-center" data-bs-toggle="popover"
+                        data-bs-trigger="hover" data-bs-content="Ver perfil de {{ user.username }}">
                         <img src="{{ user.image_url }}" alt="{{ user.name|default:user.username }}"
                             class="rounded-circle d-block me-2" referrerpolicy="no-referrer">
                         <span>Perfil</span>
@@ -69,18 +58,23 @@
                     {% else %}
 
                     <a href="#" class="d-flex align-items-center" data-bs-toggle="modal" data-bs-target="#loginModal">
-                        <img src="{% static 'img/anonimous.jpg' %}" alt="Faça login"
-                            class="rounded-circle d-block me-2">
-                        <span>Login</span>
+                        <img src="{% static 'img/anonimous.jpg' %}" alt="Faça login" class="rounded-circle d-block me-2"
+                            data-bs-toggle="popover" data-bs-trigger="hover" data-bs-content="Fazer login">
+                        <span data-bs-toggle="popover" data-bs-trigger="hover"
+                            data-bs-content="Fazer login">Login</span>
                     </a>
 
                     {% endif %}
 
                 </div>
-                <form class="d-flex mt-2 mt-md-0">
+                <form class="d-flex mt-2 mt-md-0" action="{% url 'search' %}" method="get" data-bs-toggle="popover"
+                    data-bs-trigger="hover" data-bs-content="Pesquisar nas postagens">
                     <div class="input-group">
-                        <input class="form-control" type="search" placeholder="Procurar...">
-                        <button class="btn btn-warning" type="button"><i class="bi bi-search"></i></button>
+                        <input class="form-control" type="search" name="q" placeholder="Procurar..."
+                            value="{{ q|default:'' }}" required>
+                        <button class="btn btn-warning" type="submit" aria-label="Pesquisar">
+                            <i class="bi bi-search"></i>
+                        </button>
                     </div>
                 </form>
             </div>
@@ -116,7 +110,6 @@
         {% if show_aside %}
         <div class="main-aside p-3 bg-dark-subtle">
             {% block aside %}{% endblock %}
-            {% load blog_tags %}
         </div>
         {% endif %}
     </main>
@@ -148,8 +141,10 @@
             <div class="p-2 mt-2">
                 <h5>Acesso rápido</h5>
                 <nav class="d-flex flex-column lh-lg">
-                    <a href="{% url 'about_site' %}"><i class="bi bi-patch-question-fill"></i> <span>O que somos</span></a>
-                    <a href="{% url 'about_owner' %}"><i class="bi bi-person-badge-fill"></i> <span>Quem somos</span></a>
+                    <a href="{% url 'about_site' %}"><i class="bi bi-patch-question-fill"></i> <span>O que
+                            somos</span></a>
+                    <a href="{% url 'about_owner' %}"><i class="bi bi-person-badge-fill"></i> <span>Quem
+                            somos</span></a>
                     <a href="{% url 'contacts' %}"><i class="bi bi-chat-dots-fill"></i> <span>Faça Contato</span></a>
                     <a href="{% url 'privacy' %}"><i class="bi bi-person-lock"></i> <span>Sua privacidade</span></a>
                 </nav>
