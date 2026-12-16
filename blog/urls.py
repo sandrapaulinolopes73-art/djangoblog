@@ -1,16 +1,30 @@
-
 from django.contrib import admin
-from django.urls import path, include
+from django.urls import path
 from django.contrib.auth.views import LogoutView
 from django.conf import settings
 from django.conf.urls.static import static
 from django.contrib.auth import views as auth_views
+from .views.search import search
+from . import views
 
 urlpatterns = [
-    path('admin/', admin.site.urls),
-    path('', include('blog.urls')),
-    path('logout/', LogoutView.as_view(next_page='home'), name='logout'),
-
+    path('', views.home, name='home'),
+     path('search/', search, name='search'),
+    path('contacts/', views.contacts, name='contacts'),
+    path('post/<int:id>/', views.post_detail, name='post_detail'),
+    path('login/', views.login_view, name='login'),
+    path('register/', views.register, name='register'),
+    path('profile/', views.profile, name='profile'),
+    path('profile/edit/', views.edit_profile, name='edit_profile'),
+    path(
+        'profile/password/',
+        views.PasswordChangeView.as_view(),
+        name='password_change'
+    ),
+    path('about_site/', views.about_site, name='about_site'),
+    path('about_owner/', views.about_owner, name='about_owner'),
+    path('privacy/', views.privacy, name='privacy'),
+    
     path(
         'password-reset/',
         auth_views.PasswordResetView.as_view(
@@ -41,10 +55,6 @@ urlpatterns = [
         ),
         name='password_reset_complete'
     ),
-]
 
-if settings.DEBUG:
-    urlpatterns += static(
-        settings.MEDIA_URL,
-        document_root=settings.MEDIA_ROOT
-    )
+   
+]
